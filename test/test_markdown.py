@@ -19,7 +19,8 @@ def test_paragraph_is_not_letter_spaced():
 
 
 def test_paragraph_with_inline_marks():
-    [para, *_] = parse_markdown_block('Plain words with *emphasis* and **strong** and `code`.\n')
+    markdown_text = 'Plain words with *emphasis* and **strong** and `code`.\n'
+    [para, *_] = parse_markdown_block(markdown_text)
     assert isinstance(para.children[0], nodes.Text)
     assert isinstance(para.children[1], nodes.emphasis)
     assert isinstance(para.children[2], nodes.Text)

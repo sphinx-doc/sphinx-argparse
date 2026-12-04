@@ -57,6 +57,7 @@ test = [
     "lxml>=4.9",
     "setuptools>=70.0",  # for Cython compilation
     "typing_extensions>=4.9",  # for typing_extensions.Unpack
+    "CommonMark>=0.5.6",  # for test_markdown.py, the optional :markdownhelp: renderer
 ]
 docs = [
     "furo>=2024",
