@@ -970,10 +970,13 @@ class ArgParseDomain(Domain):
             targ = match[0][1]
 
             return make_refnode(builder, fromdocname, todocname, targ, contnode, targ)
-        else:
+
+        # Sphinx probes every domain when resolving an ``any`` reference, so
+        # avoid warning for these speculative lookups.
+        if node.get('reftype') != 'any':
             msg = f'Error, no command xref target from {fromdocname}:{target}'
             logger.warning(msg)
-            return None
+        return None
 
     def add_argparse_command(self, result: dict, anchor: str, groups: Sequence[str] = ()):
         """Add an argparse command to the domain."""
