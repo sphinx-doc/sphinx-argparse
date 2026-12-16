@@ -35,7 +35,7 @@ And also in `conda-forge`_:
 
 .. code:: shell
 
-   mamba -c conda-forge install sphinx-argparse
+   mamba install -c conda-forge sphinx-argparse
 
 Enable the extension in your sphinx config:
 
